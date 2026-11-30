@@ -34,6 +34,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
       TextEditingController();
 
   final List<String> comments = [];
+  final FocusNode commentFocusNode = FocusNode();
 
   @override
   void initState() {
@@ -42,10 +43,11 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   }
 
   @override
-  void dispose() {
-    commentController.dispose();
-    super.dispose();
-  }
+void dispose() {
+  commentController.dispose();
+  commentFocusNode.dispose();
+  super.dispose();
+}
 
   void toggleLike() {
     setState(() {
@@ -68,6 +70,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Colors.white,
       margin: const EdgeInsets.all(10),
       elevation: 2,
       shape: RoundedRectangleBorder(
@@ -82,7 +85,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               children: [
                 CircleAvatar(
   radius: 22,
-  backgroundColor: Colors.grey.shade300,
+  backgroundColor: FB_PRIMARY,
   backgroundImage: widget.profileImage != null
       ? AssetImage(widget.profileImage!)
       : null,
@@ -141,12 +144,12 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                     : Container(
                         height: 220,
                         width: double.infinity,
-                        color: Colors.grey.shade300,
+                        color: FB_LIGHT_PRIMARY,
                         child: const Icon(
-                          Icons.image,
-                          size: 70,
-                          color: Colors.grey,
-                        ),
+                        Icons.image,
+                        size: 70,
+                        color: FB_SECONDARY,
+                      ),
                       ),
               ),
 
@@ -182,13 +185,9 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 ),
                 TextButton.icon(
                   onPressed: () {
-                    FocusScope.of(context).requestFocus(
-                      FocusNode(),
-                    );
+                    commentFocusNode.requestFocus();
                   },
-                  icon: const Icon(
-                    Icons.comment_outlined,
-                  ),
+                  icon: const Icon(Icons.comment_outlined),
                   label: const Text('Comment'),
                 ),
                 TextButton.icon(
@@ -221,12 +220,13 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
+                    focusNode: commentFocusNode,
                     controller: commentController,
                     onSubmitted: (_) => addComment(),
                     decoration: InputDecoration(
                       hintText: 'Write a comment...',
                       filled: true,
-                      fillColor: Colors.grey.shade100,
+                      fillColor: FB_TEXT_COLOR_WHITE,
                       border: OutlineInputBorder(
                         borderRadius:
                             BorderRadius.circular(25),
