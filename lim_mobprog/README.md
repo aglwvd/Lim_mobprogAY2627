@@ -1,3 +1,3 @@
-# lim_mobprog
+## Lab Activity 2: Laboratory Discussion
 
-A new Flutter project.
+In this activity, I used ListView.builder and ListView.separated to efficiently display 10 posts and 20 notifications using reusable widgets. I implemented dynamic likes, dates, optional images, a dynamic AppBar, and additional navigation items. I also customized my application by naming it Nexora and applying a Royal Purple color palette. I learned how proper file organization and widget integration make Flutter development easier and more efficient.
