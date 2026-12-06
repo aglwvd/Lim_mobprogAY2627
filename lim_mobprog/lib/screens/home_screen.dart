@@ -3,6 +3,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -66,11 +67,14 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           NotificationScreen(),
-          Center(
-            child: Text(
-              'Profile',
-              style: TextStyle(fontSize: 22),
-            ),
+          ProfileScreen(
+            name: 'Aljohn Lim',
+            profileImage: 'assets/images/aljohn.jpg',
+            coverImage: 'assets/images/cover.jpg',
+            followers: 1200,
+            following: 350,
+            primaryColor: const Color(0xFF7C3AED),
+            lightColor: const Color(0xFFC4B5FD),
           ),
         ],
       ),

@@ -12,16 +12,16 @@ class NewsFeedCard extends StatefulWidget {
   final String? imagePath;
   final String? profileImage;
 
- const NewsFeedCard({
-  super.key,
-  required this.userName,
-  required this.postContent,
-  required this.numOfLikes,
-  required this.date,
-  this.hasImage = false,
-  this.imagePath,
-  this.profileImage,
-});
+  const NewsFeedCard({
+    super.key,
+    required this.userName,
+    required this.postContent,
+    required this.numOfLikes,
+    required this.date,
+    this.hasImage = false,
+    this.imagePath,
+    this.profileImage,
+  });
 
   @override
   State<NewsFeedCard> createState() => _NewsFeedCardState();
@@ -30,9 +30,9 @@ class NewsFeedCard extends StatefulWidget {
 class _NewsFeedCardState extends State<NewsFeedCard> {
   bool isLiked = false;
   late int likes;
+
   final TextEditingController commentController =
       TextEditingController();
-
   final List<String> comments = [];
   final FocusNode commentFocusNode = FocusNode();
 
@@ -43,11 +43,11 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   }
 
   @override
-void dispose() {
-  commentController.dispose();
-  commentFocusNode.dispose();
-  super.dispose();
-}
+  void dispose() {
+    commentController.dispose();
+    commentFocusNode.dispose();
+    super.dispose();
+  }
 
   void toggleLike() {
     setState(() {
@@ -67,6 +67,93 @@ void dispose() {
     }
   }
 
+  Widget fallbackAvatar() {
+    return Center(
+      child: Text(
+        widget.userName.isNotEmpty
+            ? widget.userName[0].toUpperCase()
+            : '?',
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+
+  Widget profilePicture() {
+    final path = widget.profileImage?.trim() ?? '';
+
+    if (path.isEmpty) return fallbackAvatar();
+
+    return ClipOval(
+      child: path.startsWith('http')
+          ? Image.network(
+              path,
+              width: 44,
+              height: 44,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => fallbackAvatar(),
+            )
+          : Image.asset(
+              path,
+              width: 44,
+              height: 44,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => fallbackAvatar(),
+            ),
+    );
+  }
+
+  Widget postPicture() {
+    final path = widget.imagePath?.trim() ?? '';
+
+    if (path.isEmpty) {
+      return Container(
+        height: 220,
+        width: double.infinity,
+        color: FB_LIGHT_PRIMARY,
+        child: const Icon(
+          Icons.image,
+          size: 70,
+          color: FB_SECONDARY,
+        ),
+      );
+    }
+
+    return path.startsWith('http')
+        ? Image.network(
+            path,
+            width: double.infinity,
+            height: 220,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(
+              height: 220,
+              color: FB_LIGHT_PRIMARY,
+              child: const Icon(
+                Icons.image,
+                size: 70,
+                color: FB_SECONDARY,
+              ),
+            ),
+          )
+        : Image.asset(
+            path,
+            width: double.infinity,
+            height: 220,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(
+              height: 220,
+              color: FB_LIGHT_PRIMARY,
+              child: const Icon(
+                Icons.image,
+                size: 70,
+                color: FB_SECONDARY,
+              ),
+            ),
+          );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -84,25 +171,13 @@ void dispose() {
             Row(
               children: [
                 CircleAvatar(
-  radius: 22,
-  backgroundColor: FB_PRIMARY,
-  backgroundImage: widget.profileImage != null
-      ? AssetImage(widget.profileImage!)
-      : null,
-  child: widget.profileImage == null
-      ? Text(
-          widget.userName[0].toUpperCase(),
-          style: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
-        )
-      : null,
-),
+                  radius: 22,
+                  backgroundColor: FB_PRIMARY,
+                  child: profilePicture(),
+                ),
                 const SizedBox(width: 10),
                 Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
                       text: widget.userName,
@@ -125,44 +200,21 @@ void dispose() {
             ),
 
             const SizedBox(height: 12),
-
             Text(widget.postContent),
-
             const SizedBox(height: 10),
 
-            // Enhancement 1: Optional post image
             if (widget.hasImage)
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: widget.imagePath != null
-                    ? Image.asset(
-                        widget.imagePath!,
-                        width: double.infinity,
-                        height: 220,
-                        fit: BoxFit.cover,
-                      )
-                    : Container(
-                        height: 220,
-                        width: double.infinity,
-                        color: FB_LIGHT_PRIMARY,
-                        child: const Icon(
-                        Icons.image,
-                        size: 70,
-                        color: FB_SECONDARY,
-                      ),
-                      ),
+                child: postPicture(),
               ),
 
             const SizedBox(height: 12),
-
             Text('$likes Likes'),
-
             const Divider(),
 
-            // Enhancement 3: Widget-based buttons
             Row(
-              mainAxisAlignment:
-                  MainAxisAlignment.spaceAround,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 TextButton.icon(
                   onPressed: toggleLike,
@@ -170,16 +222,12 @@ void dispose() {
                     isLiked
                         ? Icons.thumb_up
                         : Icons.thumb_up_outlined,
-                    color: isLiked
-                        ? FB_PRIMARY
-                        : Colors.grey,
+                    color: isLiked ? FB_PRIMARY : Colors.grey,
                   ),
                   label: Text(
                     'Like',
                     style: TextStyle(
-                      color: isLiked
-                          ? FB_PRIMARY
-                          : Colors.grey,
+                      color: isLiked ? FB_PRIMARY : Colors.grey,
                     ),
                   ),
                 ),
@@ -192,12 +240,9 @@ void dispose() {
                 ),
                 TextButton.icon(
                   onPressed: () {
-                    ScaffoldMessenger.of(context)
-                        .showSnackBar(
+                    ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text(
-                          'Share button clicked!',
-                        ),
+                        content: Text('Share button clicked!'),
                       ),
                     );
                   },
@@ -212,11 +257,11 @@ void dispose() {
             Row(
               children: [
                 const CircleAvatar(
-                radius: 16,
-                backgroundImage: AssetImage(
-                  'assets/images/aljohn.jpg',
+                  radius: 16,
+                  backgroundImage: AssetImage(
+                    'assets/images/aljohn.jpg',
+                  ),
                 ),
-              ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
@@ -228,8 +273,7 @@ void dispose() {
                       filled: true,
                       fillColor: FB_TEXT_COLOR_WHITE,
                       border: OutlineInputBorder(
-                        borderRadius:
-                            BorderRadius.circular(25),
+                        borderRadius: BorderRadius.circular(25),
                         borderSide: BorderSide.none,
                       ),
                       suffixIcon: IconButton(

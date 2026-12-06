@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
@@ -17,6 +18,45 @@ class Notification extends StatelessWidget {
     this.profileImage,
   });
 
+  Widget buildProfileImage() {
+    if (profileImage == null || profileImage!.trim().isEmpty) {
+      return const Icon(
+        Icons.person,
+        color: Colors.white,
+      );
+    }
+
+    final path = profileImage!.trim();
+
+    return ClipOval(
+      child: SizedBox(
+        width: 50.r,
+        height: 50.r,
+        child: path.startsWith('http')
+            ? Image.network(
+                path,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Icon(
+                    Icons.person,
+                    color: Colors.white,
+                  );
+                },
+              )
+            : Image.asset(
+                path,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Icon(
+                    Icons.person,
+                    color: Colors.white,
+                  );
+                },
+              ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -26,15 +66,7 @@ class Notification extends StatelessWidget {
           CircleAvatar(
             radius: 25.r,
             backgroundColor: FB_PRIMARY,
-            backgroundImage: profileImage != null
-                ? AssetImage(profileImage!)
-                : null,
-            child: profileImage == null
-                ? const Icon(
-                    Icons.person,
-                    color: Colors.white,
-                  )
-                : null,
+            child: buildProfileImage(),
           ),
           SizedBox(width: 10.w),
           Expanded(
