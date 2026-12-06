@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../constants.dart';
 import '../widgets/post_card.dart';
+import '../widgets/custom_button.dart';
 
 class ProfileScreen extends StatefulWidget {
   final String name;
@@ -64,23 +65,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               const SizedBox(height: 15),
               Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Expanded(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: widget.primaryColor,
-                        foregroundColor: Colors.white,
-                      ),
-                      onPressed: () {},
-                      child: const Text('Follow'),
-                    ),
+                  CustomButton(
+                    buttonType: 'elevated',
+                    buttonName: 'Follow',
+                    fontColor: Colors.white,
+                    outlineColor: primaryColor,
+                    onPressed: () {},
                   ),
                   const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {},
-                      child: const Text('Message'),
-                    ),
+                  CustomButton(
+                    buttonType: 'outlined',
+                    buttonName: 'Message',
+                    fontColor: primaryColor,
+                    outlineColor: primaryColor,
+                    onPressed: () {},
                   ),
                 ],
               ),
